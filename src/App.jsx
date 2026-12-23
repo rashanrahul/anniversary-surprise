@@ -51,14 +51,17 @@ function App() {
     tryPlay()
 
     const onInteract = async () => {
-      if (isPlaying) return
+      document.removeEventListener('click', onInteract)
+      document.removeEventListener('touchstart', onInteract)
+      if (!audio.paused) return
+
       try {
         await audio.play()
         setIsPlaying(true)
         setShowHint(false)
-      } catch {}
-      document.removeEventListener('click', onInteract)
-      document.removeEventListener('touchstart', onInteract)
+      } catch (error) {
+        console.error('Unable to start music after user interaction.', error)
+      }
     }
     document.addEventListener('click', onInteract)
     document.addEventListener('touchstart', onInteract)
@@ -194,7 +197,7 @@ function App() {
                 rgba(10,2,8,0.72) 55%,
                 rgba(10,2,8,1)    100%
               ),
-              url('/anniversary-couple.jpg')
+              url('/images.jpg')
             `,
             filter: 'saturate(1.25) brightness(0.95)',
             transform: 'scale(1.04)',
@@ -212,7 +215,7 @@ function App() {
             <div className="border-2 border-yellow-500/50 rounded-full p-5 bg-black/30 backdrop-blur-sm">
               <Heart className="text-red-400 heartbeat" size={40} fill="rgba(231,76,60,0.25)" />
             </div>
-          </div>
+          </div> <br></br>
 
           <p className="text-yellow-400/90 tracking-[7px] uppercase text-xs mb-6 fade-in-up" style={{ animationDelay: '0.2s' }}>
             ✦ A Special Surprise For You ✦
@@ -245,7 +248,7 @@ function App() {
             Another year together, another chapter of love.<br />
             Every moment with you is a beautiful memory.<br />
             You are my today and all of my tomorrows.
-          </p>
+          </p> <br></br>
 
           <div className="gradient-btn fade-in-up" style={{ animationDelay: '0.75s' }}>
             <button
@@ -255,7 +258,7 @@ function App() {
               <Heart size={22} fill="white" className="heartbeat" />
               Open My Love Letter
             </button>
-          </div>
+          </div> <br></br>
 
           <p className="text-yellow-200/40 text-sm mt-12 fade-in-up" style={{ animationDelay: '0.85s' }}>
             Made with love, just for you 💕
@@ -277,46 +280,39 @@ function App() {
         </p>
         <h2 className="text-4xl md:text-5xl text-yellow-400 italic mb-3 reveal">
           Us, Together
-        </h2>
+        </h2> <br/>
         <p className="text-pink-200/50 mb-14 reveal">
           Every picture tells our beautiful story.
         </p>
 
-        {/* Glowing photo frame */}
-        <div className="reveal w-full max-w-3xl">
-          <div className="photo-shimmer photo-glow relative rounded-3xl overflow-hidden border-2 border-yellow-500/30 group">
-            <img
-              src="/anniversary-couple.jpg"
-              alt="Our Special Memory"
-              className="w-full object-cover transition-transform duration-1000 group-hover:scale-108"
-              style={{ aspectRatio: '16/9' }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-8 z-10">
-              <p className="text-yellow-300 italic text-xl font-semibold drop-shadow-lg">
-                ❤️ Our Beautiful Story ❤️
-              </p>
-            </div>
-          </div>
-
-          {/* Dot indicators */}
-          <div className="flex justify-center gap-3 mt-6">
-            {[...Array(5)].map((_, i) => (
-              <div
-                key={i}
-                className="rounded-full bg-yellow-400 transition-all duration-300"
-                style={{
-                  width: i === 2 ? '10px' : '7px',
-                  height: i === 2 ? '10px' : '7px',
-                  opacity: i === 2 ? 1 : 0.3,
-                }}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 w-full max-w-6xl">
+          {[
+            { src: '/images.jpg', alt: 'A couple walking together in the rain', caption: 'Every step, together' },
+            { src: '/images (1).jpg', alt: 'A couple sharing a lantern-lit evening walk', caption: 'Our golden hour' },
+            { src: '/images (2).jpg', alt: 'A couple looking up at the flowers beneath a starry sky', caption: 'Under the same sky' },
+            { src: '/images (3).jpg', alt: 'A couple holding each other at sunset', caption: 'My favorite place' },
+          ].map((photo, i) => (
+            <figure
+              key={photo.src}
+              className="photo-shimmer photo-glow reveal group relative overflow-hidden rounded-2xl border border-yellow-500/30 bg-black/30 shadow-xl shadow-red-950/30"
+              style={{ transitionDelay: `${i * 0.12}s` }}
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-            ))}
-          </div>
-
-          <p className="text-yellow-200/80 italic mt-7 text-lg reveal">
-            "One photo, a thousand beautiful memories. ❤️"
-          </p>
+              <figcaption className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-3 pb-4 pt-12 text-center text-sm italic text-yellow-100 sm:px-4 sm:text-base">
+                {photo.caption} <span aria-hidden="true">♥</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
+
+        <p className="text-yellow-200/80 italic mt-8 text-lg reveal">
+          "One photo, a thousand beautiful memories. ❤️"
+        </p> <br/>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-5 w-full max-w-xl mt-16 reveal">
@@ -338,14 +334,14 @@ function App() {
       ════════════════════════════════ */}
       <section
         id="love-letter"
-        className="py-24 px-5 w-full bg-gradient-to-b from-[#160410] to-[#260818] flex flex-col items-center text-center"
-      >
+        className="pt-36 pb-24 px-5 w-full bg-gradient-to-b from-[#160410] to-[#260818] flex flex-col items-center text-center"
+      > <br/>
         <p className="text-yellow-500/80 tracking-[6px] uppercase text-xs mb-3 reveal">
           ✦ A Special Surprise For You ✦
         </p>
         <h2 className="text-4xl md:text-5xl text-yellow-400 italic mb-14 reveal">
           A Letter From My Heart
-        </h2>
+        </h2> <br/>
 
         {!letterOpen ? (
           <div className="w-full max-w-sm reveal">
@@ -368,7 +364,7 @@ function App() {
 
                 <h3 className="text-2xl text-yellow-300 italic mb-2">My Love Letter</h3>
                 <p className="text-pink-200/60 text-sm mb-8">A little message, just for you</p>
-
+                  <br/>
                 <div className="gradient-btn w-full">
                   <div className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-yellow-500 to-yellow-400 text-red-950 rounded-full px-8 py-3 font-bold shadow-lg shadow-yellow-500/25 group-hover:scale-105 transition-transform duration-300">
                     <Heart size={16} fill="currentColor" />
@@ -428,14 +424,14 @@ function App() {
       {/* ════════════════════════════════
           MOMENTS CARDS
       ════════════════════════════════ */}
-      <section className="py-20 px-6 w-full bg-[#0a0208] flex flex-col items-center text-center">
-
+      <section className="py-50 px-6 w-full bg-[#0a0208] flex flex-col items-center text-center">
+       <br/>
         <p className="text-yellow-500/80 tracking-[6px] uppercase text-xs mb-3 reveal">
           ✦ What We Share ✦
         </p>
         <h2 className="text-4xl md:text-5xl text-yellow-400 italic mb-14 reveal">
           Our Beautiful Moments
-        </h2>
+        </h2> <br/>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 w-full max-w-5xl">
           {[
@@ -485,9 +481,15 @@ function App() {
         <p className="romantic-glow text-2xl italic text-yellow-400 mb-3">
           Happy Anniversary, My Love
         </p>
-        <p className="text-pink-200/40 text-sm mb-8">
+        <p className="text-pink-200/40 text-sm mb-3">
           Made with ❤️ just for you · Forever & Always
         </p>
+        <a
+          href="tel:+94707937390"
+          className="text-pink-200/70 text-sm mb-8 transition-colors hover:text-yellow-300"
+        >
+          Aradhana Invitations : +94 70 793 7390
+        </a>
 
         <div className="flex gap-3">
           {['✦', '✧', '✦', '✧', '✦'].map((s, i) => (
